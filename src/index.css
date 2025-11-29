@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 15% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 15%;
+    
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 15% 15%;
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 10% 45%;
+    
+    --accent: 197 71% 48%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 142 76% 36%;
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 24% 8%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 24% 10%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 24% 10%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 197 71% 48%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 142 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-primary;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .nutrient-card {
+    @apply relative overflow-hidden rounded-lg border bg-card p-6 shadow-sm card-hover;
+  }
+  
+  .stat-card {
+    @apply rounded-xl bg-gradient-card border border-border/50 p-6 backdrop-blur-sm;
+  }
+}
